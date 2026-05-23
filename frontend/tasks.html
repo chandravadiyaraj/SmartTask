@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Tasks - Smart Task Management</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Glass Navbar (Logged In State) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-cubes logo-icon"></i>
+                <span>SmartTask</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="tasks.html" class="nav-link active">Tasks</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="profile.html" id="nav-profile-link" class="nav-link" style="padding-right: 5px;">
+                    <i class="fas fa-user-circle"></i> Loading...
+                </a>
+                <button id="theme-toggle-btn" class="btn btn-secondary btn-icon-only" title="Toggle Theme">
+                    <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                </button>
+                <a href="#" id="logout-btn" class="btn btn-secondary btn-sm" title="Log Out">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tasks Main Layout -->
+    <main class="container mt-30 mb-30">
+        <div class="task-header-row">
+            <div>
+                <h1 style="font-size: 2.2rem; font-weight: 800;">My Tasks</h1>
+                <p style="color: var(--text-secondary);">Create, update, and manage your daily tasks</p>
+            </div>
+            <button id="add-task-btn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Task
+            </button>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="filter-bar">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Search tasks by title or description...">
+            </div>
+            
+            <select id="status-filter" class="filter-select">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <select id="priority-filter" class="filter-select">
+                <option value="">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+            </select>
+        </div>
+
+        <!-- Task List Container -->
+        <div id="tasks-list" class="task-list">
+            <!-- Populated dynamically via tasks.js -->
+            <div style="text-align:center; padding:30px;"><i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--accent-primary)"></i></div>
+        </div>
+    </main>
+
+    <!-- Task Add/Edit Modal (Translucent Backdrop) -->
+    <div id="task-modal" class="modal">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Add New Task</h3>
+                <button id="close-modal-btn" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <form id="task-form">
+                <div class="form-group">
+                    <label class="form-label" for="task-title-input">Task Title</label>
+                    <input type="text" id="task-title-input" class="form-input" placeholder="e.g. Design Login Page" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="task-desc-input">Description</label>
+                    <textarea id="task-desc-input" class="form-input" rows="3" placeholder="Describe the details of the task..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="task-priority-input">Priority</label>
+                    <select id="task-priority-input" class="form-input filter-select" style="width:100%;">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="due-date-group">
+                    <label class="form-label" for="task-due-date">Due Date</label>
+                    <input type="date" id="task-due-date" class="form-input">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tasks.js"></script>
+</body>
+</html>

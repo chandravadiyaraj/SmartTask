@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Smart Task Management</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Glass Navbar (Logged In State) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-cubes logo-icon"></i>
+                <span>SmartTask</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="tasks.html" class="nav-link">Tasks</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="profile.html" id="nav-profile-link" class="nav-link" style="padding-right: 5px;">
+                    <i class="fas fa-user-circle"></i> Loading...
+                </a>
+                <button id="theme-toggle-btn" class="btn btn-secondary btn-icon-only" title="Toggle Theme">
+                    <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                </button>
+                <a href="#" id="logout-btn" class="btn btn-secondary btn-sm" title="Log Out">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container mt-30 mb-30">
+        <div class="mb-30">
+            <h1 style="font-size: 2.2rem; font-weight: 800;">My Profile</h1>
+            <p style="color: var(--text-secondary);">Manage your account settings and credentials</p>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Left Side Card (Avatar & Stats) -->
+            <div class="glass-card profile-avatar-card">
+                <div class="profile-avatar" id="profile-avatar">-</div>
+                <div class="profile-info">
+                    <h3 id="profile-card-name">User Name</h3>
+                    <p id="profile-card-email">user@example.com</p>
+                </div>
+                
+                <div style="width: 100%; margin-top: 15px;">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="stats-total">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Completed Tasks</span>
+                        <span class="stat-value" id="stats-completed" style="color: #10b981;">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Pending Tasks</span>
+                        <span class="stat-value" id="stats-pending" style="color: #f59e0b;">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Card (Edit Form) -->
+            <div class="glass-card">
+                <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;">Account Details</h2>
+                
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label class="form-label" for="profile-email">Email Address</label>
+                        <input type="email" id="profile-email" class="form-input" style="opacity: 0.6; cursor: not-allowed;" readonly>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">Email address cannot be changed</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="profile-name">Full Name</label>
+                        <input type="text" id="profile-name" class="form-input" required autocomplete="name">
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 30px 0 25px 0;">
+                    
+                    <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;">Change Password</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="current-password">Current Password</label>
+                        <input type="password" id="current-password" class="form-input" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="new-password">New Password</label>
+                        <input type="password" id="new-password" class="form-input" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" class="form-input" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

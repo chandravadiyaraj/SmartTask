@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Management - Elevate Your Productivity</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cubes logo-icon"></i>
+                <span>SmartTask</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="btn btn-secondary btn-icon-only" title="Toggle Theme">
+                    <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Manage Daily Tasks, <span>Elevate Productivity.</span></h1>
+            <p class="hero-desc">
+                Organise, prioritised, and track your daily tasks seamlessly. Built with high-performance FastAPI and dynamic glassmorphism design for the modern developer.
+            </p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">Get Started Free</a>
+                <a href="login.html" class="btn btn-secondary">Sign In</a>
+            </div>
+        </div>
+        
+        <!-- Premium Live CSS Mockup -->
+        <div class="hero-image">
+            <div class="hero-img-mockup">
+                <div class="flex-between mb-20" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 15px;">
+                    <div style="font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-check-circle" style="color:var(--accent-primary)"></i> Live Task Feed
+                    </div>
+                    <span class="badge badge-high">High Priority</span>
+                </div>
+                
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); padding:12px; border-radius:var(--border-radius-md); display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:600; font-size:0.95rem;">Deploy backend API to AWS</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;"><i class="far fa-calendar"></i> May 25, 2026</div>
+                        </div>
+                        <span class="badge badge-high" style="padding:2px 8px; font-size:0.65rem;">High</span>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); padding:12px; border-radius:var(--border-radius-md); display:flex; justify-content:space-between; align-items:center; opacity:0.8;">
+                        <div>
+                            <div style="font-weight:600; font-size:0.95rem; text-decoration:line-through; color:var(--text-muted);">Design landing page mockup</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;"><i class="far fa-calendar"></i> Completed</div>
+                        </div>
+                        <span class="badge badge-low" style="padding:2px 8px; font-size:0.65rem;">Completed</span>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); padding:12px; border-radius:var(--border-radius-md); display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:600; font-size:0.95rem;">Refactor user authentication routes</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;"><i class="far fa-calendar"></i> May 28, 2026</div>
+                        </div>
+                        <span class="badge badge-medium" style="padding:2px 8px; font-size:0.65rem;">Medium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container features-section">
+        <h2 class="features-title">Engineered For Focus</h2>
+        <p class="features-desc">Smart Task Management equips you with the necessary tools to categorise and complete operations cleanly.</p>
+        
+        <div class="features-grid">
+            <div class="glass-card feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="feature-name">JWT Hashed Auth</h3>
+                <p class="feature-desc">Secure JSON Web Token system that ensures your tasks stay private and your passwords remain safely salted.</p>
+            </div>
+            
+            <div class="glass-card feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3 class="feature-name">Dynamic Analytics</h3>
+                <p class="feature-desc">Monitor total, pending, completed, and overdue status summaries with visual circular progression graphs.</p>
+            </div>
+            
+            <div class="glass-card feature-card">
+                <div class="feature-icon"><i class="fas fa-sliders-h"></i></div>
+                <h3 class="feature-name">Search & Filters</h3>
+                <p class="feature-desc">Instantly filter tasks by high/medium/low priority or search by title queries without page refreshes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme and API Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>

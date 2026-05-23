@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Task Management</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Glass Navbar (Logged In State) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-cubes logo-icon"></i>
+                <span>SmartTask</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="tasks.html" class="nav-link">Tasks</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="profile.html" id="nav-profile-link" class="nav-link" style="padding-right: 5px;">
+                    <i class="fas fa-user-circle"></i> Loading...
+                </a>
+                <button id="theme-toggle-btn" class="btn btn-secondary btn-icon-only" title="Toggle Theme">
+                    <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                </button>
+                <a href="#" id="logout-btn" class="btn btn-secondary btn-sm" title="Log Out">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="container mt-30">
+        <div class="flex-between mb-30">
+            <div>
+                <h1 style="font-size: 2.2rem; font-weight: 800;">My Dashboard</h1>
+                <p style="color: var(--text-secondary);">Your productivity snapshot for today</p>
+            </div>
+            <a href="tasks.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Manage Tasks
+            </a>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="dashboard-grid">
+            <div class="glass-card metric-card total">
+                <div class="metric-header">
+                    <span>Total Tasks</span>
+                    <span class="metric-icon" style="color: var(--accent-primary);"><i class="fas fa-tasks"></i></span>
+                </div>
+                <div class="metric-value" id="stat-total">-</div>
+                <div class="metric-description">Tasks in your database</div>
+            </div>
+
+            <div class="glass-card metric-card completed">
+                <div class="metric-header">
+                    <span>Completed</span>
+                    <span class="metric-icon" style="color: #10b981;"><i class="fas fa-check-circle"></i></span>
+                </div>
+                <div class="metric-value" id="stat-completed">-</div>
+                <div class="metric-description">Successfully finished</div>
+            </div>
+
+            <div class="glass-card metric-card pending">
+                <div class="metric-header">
+                    <span>Pending</span>
+                    <span class="metric-icon" style="color: #f59e0b;"><i class="fas fa-clock"></i></span>
+                </div>
+                <div class="metric-value" id="stat-pending">-</div>
+                <div class="metric-description">Awaiting action</div>
+            </div>
+
+            <div class="glass-card metric-card overdue">
+                <div class="metric-header">
+                    <span>Overdue</span>
+                    <span class="metric-icon" style="color: #f43f5e;"><i class="fas fa-exclamation-triangle"></i></span>
+                </div>
+                <div class="metric-value" id="stat-overdue">-</div>
+                <div class="metric-description">Passed due date</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Widgets -->
+        <div class="dashboard-content-grid">
+            <!-- Recent Tasks Card -->
+            <div class="glass-card">
+                <div class="flex-between mb-20">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Recent Tasks</h2>
+                    <a href="tasks.html" style="color: var(--accent-primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">View All</a>
+                </div>
+                <div id="recent-tasks-list" class="task-list">
+                    <!-- Loaded dynamically via dashboard.js -->
+                    <div style="text-align:center; padding:30px;"><i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--accent-primary)"></i></div>
+                </div>
+            </div>
+
+            <!-- Completion Analytics Card -->
+            <div class="glass-card flex-between" style="flex-direction: column; align-items: stretch; justify-content: flex-start;">
+                <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;">Completion Progress</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Percentage of total tasks completed</p>
+                
+                <div style="position: relative; height: 180px; display: flex; align-items: center; justify-content: center;">
+                    <canvas id="completionChart"></canvas>
+                    <div style="position: absolute; text-align: center; pointer-events: none; margin-bottom: 30px;">
+                        <div id="completion-rate-text" style="font-size: 2rem; font-weight: 800; color: var(--text-primary);">-</div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px;">Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
